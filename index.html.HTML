@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NARCISS AND RAHIM HUB</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d4af37;--dark:#080808;--panel:#141414}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:white;font-family:Arial,sans-serif}
+.hidden{display:none!important}
+
+header{
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--gold);
+    flex-wrap:wrap;
+    gap:15px;
+    background:#080808;
+}
+.logo{
+    color:var(--gold);
+    font-size:21px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+nav{display:flex;gap:25px;align-items:center}
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+nav a:hover{color:var(--gold)}
+
+button{
+    background:linear-gradient(45deg,#a77b19,#ffe28a);
+    color:#080808;
+    border:none;
+    padding:13px 23px;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{opacity:.85;transform:translateY(-2px)}
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    background:#181818;
+    color:white;
+    border:1px solid #8b702c;
+    border-radius:5px;
+    outline:none;
+}
+input:focus{border-color:var(--gold)}
+a{color:var(--gold)}
+
+.landing-page{
+    min-height:85vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 20px;
+    background:
+      radial-gradient(ellipse at center,#33280d55,transparent 65%),
+      linear-gradient(135deg,#080808,#15120b,#080808);
+}
+.landing-page .tagline{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:25px;
+}
+.landing-page h1{
+    color:var(--gold);
+    font-size:clamp(35px,7vw,68px);
+    line-height:1.15;
+    margin-bottom:20px;
+}
+.landing-page p{
+    color:#bbb;
+    max-width:600px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+.landing-page button{min-width:160px;padding:16px 30px}
+
+.info-section{
+    padding:65px 8%;
+    text-align:center;
+}
+.info-section h2{
+    color:var(--gold);
+    margin-bottom:20px;
+}
+.info-section p{
+    color:#aaa;
+    line-height:1.8;
+    max-width:750px;
+    margin:auto;
+}
+
+.login-page{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px 15px;
+    background:radial-gradient(ellipse at center,#30250e44,transparent 70%);
+}
+.login-box{
+    width:100%;
+    max-width:420px;
+    background:#121212;
+    padding:35px;
+    border:1px solid var(--gold);
+    border-radius:12px;
+    box-shadow:0 0 30px #d4af3722;
+    text-align:center;
+}
+.login-box h1,.login-box h2{
+    color:var(--gold);
+    margin-bottom:15px;
+}
+.login-box h1{font-size:24px}
+.login-box p{color:#aaa;margin-top:18px;line-height:1.5}
+#message{color:#ff7777;margin-top:15px;font-size:14px}
+.whatsapp-button{
+    display:block;
+    padding:14px;
+    margin:15px 0;
+    background:#167c42;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:13px;
+}
+.whatsapp-button:hover{background:#20a45a}
+
+.dashboard{padding:35px 7%}
+.welcome{margin:20px 0 35px}
+.welcome h1{color:var(--gold);margin-bottom:12px}
+.welcome p{margin-bottom:10px;color:#ccc}
+.role-label{color:var(--gold);font-weight:bold}
+.section-title{color:var(--gold);margin:35px 0 20px}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+.card{
+    background:#151515;
+    padding:25px;
+    border:1px solid #8b702c;
+    border-radius:10px;
+    transition:.3s;
+}
+.card:hover,.note-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px #d4af3744;
+}
+.card h2,.note-card h3{color:var(--gold);margin-bottom:15px}
+.card p,.note-card p{
+    color:#aaa;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+.workspace{
+    margin-top:35px;
+    background:#141414;
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:25px;
+}
+.workspace h2{color:var(--gold);margin-bottom:12px}
+.upload-area{
+    margin-top:20px;
+    padding:20px;
+    border:1px dashed var(--gold);
+    border-radius:8px;
+    text-align:center;
+}
+.upload-area input{border:none;margin-top:15px}
+.file-list{margin-top:20px}
+.note-card{
+    background:#151515;
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:22px;
+    transition:.3s;
+    overflow-wrap:anywhere;
+    margin-bottom:15px;
+}
+.note-actions{display:flex;gap:10px;flex-wrap:wrap}
+.note-actions a{
+    color:#080808;
+    background:linear-gradient(45deg,#b8860b,#ffe28a);
+    padding:10px 15px;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:13px;
+    font-weight:bold;
+}
+.note-actions button{padding:10px 15px}
+.empty-message{color:#aaa;padding:15px}
+
+footer{
+    border-top:1px solid #8b702c;
+    text-align:center;
+    padding:25px;
+    color:#888;
+    margin-top:50px;
+}
+
+@media(max-width:650px){
+    header{justify-content:center;text-align:center}
+    .logo{font-size:17px}
+    nav{width:100%;justify-content:center;gap:18px}
+    .dashboard{padding:25px 5%}
+    .login-box{padding:25px}
+    .landing-page{min-height:75vh}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NARCISS AND RAHIM HUB</div>
+
+    <nav id="mainNav">
+        <a href="#" onclick="showHome(event)">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#servicesInfo">SERVICES</a>
+    </nav>
+
+    <button id="logout" class="hidden" onclick="logout()">SIGN OUT</button>
+</header>
+
+<!-- HOMEPAGE -->
+<div id="landingPage">
+
+    <section class="landing-page">
+        <div class="tagline">WELCOME TO OUR LEARNING COMMUNITY</div>
+
+        <h1>NARCISS AND<br>RAHIM HUB</h1>
+
+        <p>
+            Learn, explore and improve your programming skills.
+            Access learning materials and grow your knowledge with us.
+        </p>
+
+        <button onclick="openLoginPage()">SIGN IN</button>
+    </section>
+
+    <section class="info-section" id="about">
+        <h2>ABOUT OUR HUB</h2>
+        <p>
+            NARCISS AND RAHIM HUB is a learning platform designed
+            to help students access educational materials in
+            programming and web development.
+        </p>
+    </section>
+
+    <section class="info-section" id="servicesInfo">
+        <h2>OUR SERVICES</h2>
+        <div class="services">
+            <div class="card">
+                <h2>Java Notes</h2>
+                <p>Learn Java programming with educational materials.</p>
+            </div>
+
+            <div class="card">
+                <h2>Web Developer</h2>
+                <p>Explore web development and programming resources.</p>
+            </div>
+
+            <div class="card">
+                <h2>CSS Notes</h2>
+                <p>Improve your website styling and CSS knowledge.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="login-page hidden" id="loginPage">
+    <div class="login-box">
+
+        <h1>NARCISS AND RAHIM HUB</h1>
+
+        <div id="signInForm">
+            <h2>Sign In</h2>
+            <p>Welcome. Sign in to continue.</p>
+
+            <form onsubmit="login(event)">
+                <input type="text" id="username"
+                    placeholder="Username"
+                    autocomplete="username" required>
+
+                <input type="password" id="password"
+                    placeholder="Password"
+                    autocomplete="current-password" required>
+
+                <button type="submit" style="width:100%">
+                    SIGN IN
+                </button>
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="#" onclick="showSignup(event)">Sign Up</a>
+            </p>
+
+            <p>
+                <a href="#" onclick="showHome(event)">Back to Home</a>
+            </p>
+        </div>
+
+        <div id="signUpForm" class="hidden">
+            <h2>Create Account</h2>
+            <p>Register to join our hub.</p>
+
+            <form onsubmit="signup(event)">
+                <input type="text" id="newUsername"
+                    placeholder="Choose Username (without @)"
+                    autocomplete="username" required>
+
+                <input type="password" id="newPassword"
+                    placeholder="Create Password"
+                    minlength="4" autocomplete="new-password" required>
+
+                <a href="https://wa.me/250729445666?text=I%20was%20asking%20if%20I%20can%20get%20verification"
+                   target="_blank" rel="noopener noreferrer"
+                   class="whatsapp-button">
+                    GET VERIFICATION ON WHATSAPP
+                </a>
+
+                <input type="password" id="verificationCode"
+                    placeholder="Enter Verification Code" required>
+
+                <button type="submit" style="width:100%">
+                    VERIFY & CREATE ACCOUNT
+                </button>
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="#" onclick="showLogin(event)">Sign In</a>
+            </p>
+        </div>
+
+        <div id="message" role="status"></div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard hidden" id="dashboard">
+
+    <div class="welcome">
+        <h1>Welcome to NARCISS AND RAHIM HUB</h1>
+        <p>Hello, <span id="currentUser"></span>!</p>
+        <p>Account type:
+            <strong class="role-label" id="accountRole">Normal User</strong>
+        </p>
+        <p>Choose a service to access your learning materials.</p>
+    </div>
+
+    <h2 class="section-title">OUR SERVICES</h2>
+
+    <div class="services">
+        <div class="card">
+            <h2>Java Notes</h2>
+            <p>Access Java programming notes and tutorials.</p>
+            <button onclick="openService('Java Notes')">OPEN SERVICE</button>
+        </div>
+
+        <div class="card">
+            <h2>Web Developer</h2>
+            <p>Access web development learning materials.</p>
+            <button onclick="openService('Web Developer')">OPEN SERVICE</button>
+        </div>
+
+        <div class="card">
+            <h2>CSS Notes</h2>
+            <p>Access CSS notes and tutorials.</p>
+            <button onclick="openService('CSS Notes')">OPEN SERVICE</button>
+        </div>
+    </div>
+
+    <h2 class="section-title">ALL UPLOADED MATERIALS</h2>
+
+    <div class="services" id="homeNotes">
+        <p class="empty-message">No materials uploaded yet.</p>
+    </div>
+
+    <div class="workspace hidden" id="workspace">
+        <h2 id="serviceTitle">Service</h2>
+        <p>Learning materials for this service.</p>
+
+        <div class="upload-area hidden" id="uploadArea">
+            <h3>ADMIN UPLOAD PANEL</h3>
+            <p>Upload learning materials for all users.</p>
+
+            <input type="file" id="fileInput"
+                accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.java,.css,.html,.zip">
+
+            <button onclick="uploadFile()">UPLOAD FILE</button>
+            <p id="uploadMessage"></p>
+        </div>
+
+        <h3 class="section-title">Uploaded Materials</h3>
+
+        <div class="file-list" id="fileList">
+            No uploaded materials yet.
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 NARCISS AND RAHIM HUB | All Rights Reserved
+</footer>
+
+<script>
+
+// ACCOUNTS AND ROLES
+
+const originalAccounts = {
+    "benson": "Datia",
+    "raul": "Olivia",
+    "@narcis": "Saro",
+    "@rahim": "Lou"
+};
+
+const ADMIN_USERS = ["@rahim", "@narcis"];
+const VERIFICATION_CODE = "6666";
+
+let activeUser = "";
+let activeService = "";
+let database = null;
+
+function isAdmin() {
+    return ADMIN_USERS.includes(activeUser);
+}
+
+function getRegisteredAccounts() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem("royalAccounts") || "{}"
+        );
+
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
+            return {};
+        }
+
+        const migrated = {};
+
+        Object.entries(saved).forEach(([name, password]) => {
+            let username = name.trim().toLowerCase();
+
+            if (!ADMIN_USERS.includes(username)) {
+                username = username.replace(/^@+/, "");
+            }
+
+            if (username &&
+                !ADMIN_USERS.includes(username) &&
+                typeof password === "string") {
+                migrated[username] = password;
+            }
+        });
+
+        localStorage.setItem("royalAccounts", JSON.stringify(migrated));
+        return migrated;
+
+    } catch {
+        return {};
+    }
+}
+
+let accounts = {
+    ...getRegisteredAccounts(),
+    ...originalAccounts
+};
+
+
+// DATABASE
+
+const request = indexedDB.open("RoyalGoldFiles", 1);
+
+request.onupgradeneeded = function(event) {
+    const db = event.target.result;
+
+    if (!db.objectStoreNames.contains("files")) {
+        db.createObjectStore("files", {
+            keyPath: "id",
+            autoIncrement: true
+        });
+    }
+};
+
+request.onsuccess = function(event) {
+    database = event.target.result;
+
+    database.onversionchange = function() {
+        database.close();
+        database = null;
+    };
+
+    if (activeUser) loadFiles();
+};
+
+request.onerror = function() {
+    alert("Unable to open file storage.");
+};
+
+
+// PAGE NAVIGATION
+
+function openLoginPage() {
+    document.getElementById("landingPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("mainNav").classList.add("hidden");
+
+    document.getElementById("signInForm").classList.remove("hidden");
+    document.getElementById("signUpForm").classList.add("hidden");
+
+    showMessage("");
+    window.scrollTo(0, 0);
+}
+
+function showHome(event) {
+    if (event) event.preventDefault();
+
+    document.getElementById("landingPage").classList.remove("hidden");
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("mainNav").classList.remove("hidden");
+    document.getElementById("logout").classList.add("hidden");
+
+    showMessage("");
+    window.scrollTo(0, 0);
+}
+
+function showSignup(event) {
+    event.preventDefault();
+
+    document.getElementById("signInForm").classList.add("hidden");
+    document.getElementById("signUpForm").classList.remove("hidden");
+
+    showMessage("");
+}
+
+function showLogin(event) {
+    event.preventDefault();
+
+    document.getElementById("signUpForm").classList.add("hidden");
+    document.getElementById("signInForm").classList.remove("hidden");
+
+    showMessage("");
+}
+
+function showMessage(text, color = "#ff7777") {
+    const message = document.getElementById("message");
+    message.textContent = text;
+    message.style.color = color;
+}
+
+
+// SIGN UP
+
+function signup(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("newUsername")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("newPassword").value;
+    const code = document.getElementById("verificationCode")
+        .value.trim();
+
+    if (!username || !password || !code) {
+        showMessage("Please complete all fields.");
+        return;
+    }
+
+    if (username.startsWith("@")) {
+        showMessage("Normal usernames must not start with @.");
+        return;
+    }
+
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        showMessage("Use 3–20 letters, numbers or underscores.");
+        return;
+    }
+
+    if (code !== VERIFICATION_CODE) {
+        showMessage("Incorrect verification code!");
+        return;
+    }
+
+    accounts = {
+        ...getRegisteredAccounts(),
+        ...originalAccounts
+    };
+
+    if (Object.prototype.hasOwnProperty.call(accounts, username)) {
+        showMessage("Username already exists!");
+        return;
+    }
+
+    const registered = getRegisteredAccounts();
+    registered[username] = password;
+
+    try {
+        localStorage.setItem(
+            "royalAccounts",
+            JSON.stringify(registered)
+        );
+    } catch {
+        showMessage("Unable to save account!");
+        return;
+    }
+
+    accounts = {...registered, ...originalAccounts};
+
+    document.getElementById("newUsername").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("verificationCode").value = "";
+
+    document.getElementById("signUpForm").classList.add("hidden");
+    document.getElementById("signInForm").classList.remove("hidden");
+
+    document.getElementById("username").value = username;
+    document.getElementById("password").value = "";
+
+    showMessage(
+        "Account created successfully! You can now sign in.",
+        "#d4af37"
+    );
+}
+
+
+// LOGIN
+
+function login(event) {
+    event.preventDefault();
+
+    accounts = {
+        ...getRegisteredAccounts(),
+        ...originalAccounts
+    };
+
+    const username = document.getElementById("username")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("password").value;
+
+    if (
+        Object.prototype.hasOwnProperty.call(accounts, username) &&
+        accounts[username] === password
+    ) {
+        activeUser = username;
+
+        document.getElementById("landingPage").classList.add("hidden");
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        document.getElementById("mainNav").classList.add("hidden");
+        document.getElementById("logout").classList.remove("hidden");
+
+        document.getElementById("currentUser").textContent = activeUser;
+
+        document.getElementById("accountRole").textContent =
+            isAdmin() ? "Administrator" : "Normal User";
+
+        document.getElementById("workspace").classList.add("hidden");
+        document.getElementById("password").value = "";
+
+        showMessage("");
+        loadFiles();
+        window.scrollTo(0, 0);
+
+    } else {
+        showMessage("Incorrect username or password!");
+    }
+}
+
+
+// OPEN SERVICE
+
+function openService(service) {
+    activeService = service;
+
+    document.getElementById("workspace").classList.remove("hidden");
+    document.getElementById("serviceTitle").textContent = service;
+    document.getElementById("uploadMessage").textContent = "";
+    document.getElementById("fileInput").value = "";
+
+    document.getElementById("uploadArea")
+        .classList.toggle("hidden", !isAdmin());
+
+    loadFiles();
+
+    document.getElementById("workspace").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// ADMIN UPLOAD
+
+function uploadFile() {
+    if (!isAdmin()) {
+        alert("Access denied. Only administrators can upload.");
+        return;
+    }
+
+    if (!database) {
+        alert("Storage is still loading. Try again.");
+        return;
+    }
+
+    if (!activeService) {
+        alert("Please select a service.");
+        return;
+    }
+
+    const input = document.getElementById("fileInput");
+    const file = input.files[0];
+
+    if (!file) {
+        alert("Please select a file first.");
+        return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        alert("File is too large. Maximum size is 20 MB.");
+        return;
+    }
+
+    const fileData = {
+        username: activeUser,
+        service: activeService,
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        blob: file,
+        date: new Date().toLocaleString()
+    };
+
+    const transaction = database.transaction("files", "readwrite");
+    transaction.objectStore("files").add(fileData);
+
+    transaction.oncomplete = function() {
+        document.getElementById("uploadMessage").textContent =
+            "Material uploaded successfully!";
+
+        input.value = "";
+        loadFiles();
+    };
+
+    transaction.onerror = function() {
+        alert("Upload failed. Check browser storage.");
+    };
+}
+
+
+// LOAD ALL MATERIALS
+
+function loadFiles() {
+    if (!database || !activeUser) return;
+
+    const transaction = database.transaction("files", "readonly");
+    const getRequest = transaction.objectStore("files").getAll();
+
+    getRequest.onsuccess = function() {
+        const allFiles = getRequest.result;
+
+        const homeNotes = document.getElementById("homeNotes");
+        homeNotes.innerHTML = "";
+
+        if (allFiles.length === 0) {
+            homeNotes.innerHTML =
+                '<p class="empty-message">No materials uploaded yet.</p>';
+        }
+
+        allFiles.forEach(file => {
+            homeNotes.appendChild(createNoteCard(file));
+        });
+
+        const serviceFiles = allFiles.filter(file =>
+            file.service === activeService
+        );
+
+        const fileList = document.getElementById("fileList");
+        fileList.innerHTML = "";
+
+        if (serviceFiles.length === 0) {
+            fileList.textContent =
+                "No materials uploaded in this service yet.";
+        }
+
+        serviceFiles.forEach(file => {
+            fileList.appendChild(createNoteCard(file));
+        });
+    };
+
+    getRequest.onerror = function() {
+        console.error("Unable to load materials.");
+    };
+}
+
+
+// MATERIAL CARD
+
+function createNoteCard(file) {
+    const card = document.createElement("div");
+    card.className = "note-card";
+
+    const title = document.createElement("h3");
+    title.textContent = file.name;
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + file.service;
+
+    const uploader = document.createElement("p");
+    uploader.textContent = "Uploaded by: " + file.username;
+
+    const date = document.createElement("p");
+    date.textContent = "Uploaded: " + file.date;
+
+    const actions = document.createElement("div");
+    actions.className = "note-actions";
+
+    const fileURL = URL.createObjectURL(file.blob);
+
+    const openLink = document.createElement("a");
+    openLink.href = fileURL;
+    openLink.target = "_blank";
+    openLink.rel = "noopener noreferrer";
+    openLink.textContent = "OPEN NOTE";
+
+    const downloadLink = document.createElement("a");
+    downloadLink.href = fileURL;
+    downloadLink.download = file.name;
+    downloadLink.textContent = "DOWNLOAD";
+
+    actions.appendChild(openLink);
+    actions.appendChild(downloadLink);
+
+    if (isAdmin()) {
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "DELETE";
+
+        deleteButton.addEventListener("click", function() {
+            deleteFile(file.id);
+        });
+
+        actions.appendChild(deleteButton);
+    }
+
+    card.appendChild(title);
+    card.appendChild(category);
+    card.appendChild(uploader);
+    card.appendChild(date);
+    card.appendChild(actions);
+
+    return card;
+}
+
+
+// ADMIN DELETE
+
+function deleteFile(fileId) {
+    if (!isAdmin()) {
+        alert("Access denied. Only administrators can delete materials.");
+        return;
+    }
+
+    if (!database) return;
+
+    if (!confirm("Are you sure you want to delete this material?")) {
+        return;
+    }
+
+    const transaction = database.transaction("files", "readwrite");
+    transaction.objectStore("files").delete(fileId);
+
+    transaction.oncomplete = function() {
+        loadFiles();
+    };
+
+    transaction.onerror = function() {
+        alert("Unable to delete this material.");
+    };
+}
+
+
+// LOGOUT
+
+function logout() {
+    activeUser = "";
+    activeService = "";
+
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("workspace").classList.add("hidden");
+    document.getElementById("loginPage").classList.add("hidden");
+
+    document.getElementById("landingPage").classList.remove("hidden");
+    document.getElementById("mainNav").classList.remove("hidden");
+    document.getElementById("logout").classList.add("hidden");
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
+    document.getElementById("signUpForm").classList.add("hidden");
+    document.getElementById("signInForm").classList.remove("hidden");
+    document.getElementById("uploadArea").classList.add("hidden");
+
+    showMessage("");
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>
